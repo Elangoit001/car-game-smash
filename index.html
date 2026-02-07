@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Highway Racer - Top View Racing Game</title>
+    <meta name="description" content="An exciting top-down car racing game with smooth controls and challenging obstacles">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Menu Screen -->
+        <div id="menu-screen" class="screen">
+            <div class="title-section">
+                <h1 class="game-title">
+                    <span class="title-word">HIGHWAY</span>
+                    <span class="title-word">RACER</span>
+                </h1>
+                <p class="subtitle">Navigate the endless highway</p>
+            </div>
+            
+            <div class="menu-content">
+                <button id="start-btn" class="btn btn-primary">
+                    <span class="btn-text">START GAME</span>
+                    <span class="btn-glow"></span>
+                </button>
+                
+                <div class="controls-info">
+                    <h3>Controls</h3>
+                    <div class="control-grid">
+                        <div class="control-item">
+                            <span class="key">←</span>
+                            <span class="action">Move Left</span>
+                        </div>
+                        <div class="control-item">
+                            <span class="key">→</span>
+                            <span class="action">Move Right</span>
+                        </div>
+                        <div class="control-item">
+                            <span class="key">↑</span>
+                            <span class="action">Speed Up</span>
+                        </div>
+                        <div class="control-item">
+                            <span class="key">↓</span>
+                            <span class="action">Slow Down</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen hidden">
+            <div class="hud">
+                <div class="hud-item">
+                    <span class="hud-label">SCORE</span>
+                    <span id="score" class="hud-value">0</span>
+                </div>
+                <div class="hud-item">
+                    <span class="hud-label">SPEED</span>
+                    <span id="speed" class="hud-value">0</span>
+                    <span class="hud-unit">km/h</span>
+                </div>
+                <div class="hud-item">
+                    <span class="hud-label">DISTANCE</span>
+                    <span id="distance" class="hud-value">0</span>
+                    <span class="hud-unit">m</span>
+                </div>
+            </div>
+            
+            <canvas id="game-canvas"></canvas>
+        </div>
+
+        <!-- Game Over Screen -->
+        <div id="gameover-screen" class="screen hidden">
+            <div class="gameover-content">
+                <h2 class="gameover-title">GAME OVER</h2>
+                <div class="final-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Final Score</span>
+                        <span id="final-score" class="stat-value">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Distance Traveled</span>
+                        <span id="final-distance" class="stat-value">0m</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Max Speed</span>
+                        <span id="max-speed" class="stat-value">0 km/h</span>
+                    </div>
+                </div>
+                
+                <div class="gameover-buttons">
+                    <button id="restart-btn" class="btn btn-primary">
+                        <span class="btn-text">PLAY AGAIN</span>
+                        <span class="btn-glow"></span>
+                    </button>
+                    <button id="menu-btn" class="btn btn-secondary">
+                        <span class="btn-text">MAIN MENU</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>

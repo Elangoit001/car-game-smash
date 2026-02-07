@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arena Racer - Realistic Car Physics</title>
+    <meta name="description"
+        content="Top-down arcade racing with realistic car physics, boost system, and competitive gameplay">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="arena-racer.css">
+</head>
+
+<body>
+    <!-- Login Screen -->
+    <div id="login-screen" class="screen active">
+        <div class="menu-content">
+            <h1 class="game-title">
+                <span class="title-line">ARENA</span>
+                <span class="title-line">RACER</span>
+            </h1>
+
+            <div class="controls-panel" style="max-width: 400px; padding: 2rem;">
+                <h3>PILOT AUTHENTICATION</h3>
+
+                <!-- Auth Tabs -->
+                <div class="auth-tabs">
+                    <button id="tab-login" class="auth-tab active">LOGIN</button>
+                    <button id="tab-register" class="auth-tab">REGISTER</button>
+                </div>
+
+                <div class="auth-form">
+                    <div class="form-group">
+                        <label>PILOT ID</label>
+                        <input type="text" id="username" placeholder="ENTER USERNAME" autocomplete="off">
+                    </div>
+                    <div class="form-group">
+                        <label>SECURITY CODE</label>
+                        <input type="password" id="password" placeholder="ENTER PASSWORD">
+                    </div>
+
+                    <div id="auth-error" class="auth-error"></div>
+
+                    <div class="menu-buttons" style="margin-top: 1.5rem; margin-bottom: 0;">
+                        <button id="auth-action-btn" class="btn btn-primary" style="width: 100%;">
+                            ACCESS TERMINAL
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Menu -->
+    <div id="menu-screen" class="screen">
+        <div class="menu-content">
+            <h1 class="game-title">
+                <span class="title-line">ARENA</span>
+                <span class="title-line">RACER</span>
+            </h1>
+            <p class="tagline">Physics-Based Top-Down Racing</p>
+
+            <div class="menu-buttons">
+                <button id="start-btn" class="btn btn-primary">
+                    <span class="btn-icon">▶</span>
+                    <span>START RACE</span>
+                </button>
+                <button id="menu-leaderboard-btn" class="btn"
+                    style="margin-top: 1rem; border: 1px solid var(--primary); background: transparent; color: var(--primary);">
+                    <span class="btn-icon">🏆</span>
+                    <span>LEADERBOARD</span>
+                </button>
+                <button id="menu-logout-btn" class="btn"
+                    style="margin-top: 1rem; border: 1px solid var(--danger); background: transparent; color: var(--danger);">
+                    <span class="btn-icon">✖</span>
+                    <span>LOGOUT</span>
+                </button>
+            </div>
+
+            <div class="controls-panel">
+                <h3>CONTROLS</h3>
+                <div class="control-list">
+                    <div class="control-row">
+                        <kbd>W</kbd>
+                        <span>Accelerate</span>
+                    </div>
+                    <div class="control-row">
+                        <kbd>SPACE</kbd>
+                        <span>Brake</span>
+                    </div>
+                    <div class="control-row">
+                        <kbd>S</kbd>
+                        <span>Reverse</span>
+                    </div>
+                    <div class="control-row">
+                        <kbd>A / D</kbd>
+                        <span>Steer Left / Right</span>
+                    </div>
+                    <div class="control-row">
+                        <kbd>SHIFT</kbd>
+                        <span>Boost (2x Speed)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="features">
+                <div class="feature-item">
+                    <div class="feature-icon">🏎️</div>
+                    <div class="feature-text">Realistic Physics</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">💨</div>
+                    <div class="feature-text">Boost System</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🎯</div>
+                    <div class="feature-text">10 Car Arena</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="game-screen" class="screen">
+        <canvas id="game-canvas"></canvas>
+        <!-- HUD -->
+        <div class="hud">
+            <!-- Top Bar -->
+            <div class="hud-top">
+                <div class="hud-item">
+                    <span class="hud-label">SPEED</span>
+                    <span id="speed-display" class="hud-value">0</span>
+                    <span class="hud-unit">km/h</span>
+                </div>
+                <div class="hud-item">
+                    <span class="hud-label">TIME</span>
+                    <span id="time-display" class="hud-value">2:00</span>
+                </div>
+                <div class="hud-item">
+                    <span class="hud-label">SCORE</span>
+                    <span id="score-display" class="hud-value">0</span>
+                </div>
+            </div>
+
+            <!-- Boost Bar -->
+            <div class="boost-container">
+                <div class="boost-label">NITRO BOOST</div>
+                <div class="boost-bar-outer">
+                    <div id="boost-bar" class="boost-bar-inner"></div>
+                </div>
+                <div id="boost-status" class="boost-status">READY</div>
+            </div>
+
+            <!-- FPS Counter -->
+            <div id="fps-counter" class="fps-counter">FPS: 60</div>
+
+            <!-- Live Leaderboard -->
+            <div class="live-leaderboard">
+                <div class="live-leaderboard-title">LIVE RANKING</div>
+                <div id="live-leaderboard-list">
+                    <!-- Items injected via JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaderboard Screen -->
+    <div id="leaderboard-screen" class="screen">
+        <div class="menu-content">
+            <h1 class="game-title">GLOBAL <span class="title-line">LEADERBOARD</span></h1>
+
+            <div class="leaderboard-container">
+                <div class="leaderboard-header">
+                    <span>POS</span>
+                    <span>RACER</span>
+                    <span>SCORE</span>
+                </div>
+                <div id="leaderboard-list" class="leaderboard-list">
+                    <!-- Leaderboard items will be injected here -->
+                </div>
+            </div>
+
+            <div class="menu-buttons" style="margin-top: 2rem;">
+                <button id="restart-btn" class="btn btn-primary">
+                    <span class="btn-icon">↻</span> PLAY AGAIN
+                </button>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <script src="arena-racer.js"></script>
+</body>
+
+</html>
